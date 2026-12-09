@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Lite Code logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1240"/>
+      <stop offset="1" stop-color="#0A0F24"/>
+    </linearGradient>
+    <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#8B5CF6"/>
+      <stop offset="0.55" stop-color="#6366F1"/>
+      <stop offset="1" stop-color="#22D3EE"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#22D3EE" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- App tile -->
+  <rect x="16" y="16" width="480" height="480" rx="112" fill="url(#bg)"/>
+  <rect x="16.5" y="16.5" width="479" height="479" rx="111.5" fill="none" stroke="#FFFFFF" stroke-opacity="0.08"/>
+
+  <!-- Left code chevron -->
+  <path d="M168 176 L104 256 L168 336" fill="none" stroke="url(#stroke)" stroke-width="36" stroke-linecap="round" stroke-linejoin="round" opacity="0.55"/>
+
+  <!-- The "L": a fast, slanted stroke -->
+  <path d="M236 132 L212 372 L360 372" fill="none" stroke="url(#stroke)" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- AI spark at the top right -->
+  <circle cx="356" cy="164" r="84" fill="url(#glow)"/>
+  <path d="M356 104 C362 146 374 158 416 164 C374 170 362 182 356 224 C350 182 338 170 296 164 C338 158 350 146 356 104 Z" fill="#E0F7FF"/>
+  <path d="M410 236 C412 250 416 254 430 256 C416 258 412 262 410 276 C408 262 404 258 390 256 C404 254 408 250 410 236 Z" fill="#A5F3FC"/>
+</svg>
