@@ -1,3 +1,17 @@
+<p align="center">
+  <img src="assets/lite-code/logo.svg" width="128" alt="Lite Code logo">
+</p>
+
+<h1 align="center">Lite Code</h1>
+
+<p align="center"><b>AI-first, native, blazing-fast code editor.</b><br>
+Built in Rust on GPUI â€” no Electron â€” with deep Claude integration.</p>
+
+> Lite Code is a fork of [Zed](https://github.com/zed-industries/zed) and is distributed under the same licenses (GPL-3.0 / AGPL-3.0 / Apache-2.0). It is not affiliated with or endorsed by Zed Industries.
+
+---
+
+## Upstream Zed README
 # Zed
 
 [![Zed](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/zed-industries/zed/main/assets/badge/v0.json)](https://zed.dev)
