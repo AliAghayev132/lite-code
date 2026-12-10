@@ -6325,7 +6325,7 @@ mod tests {
                 "assistant2",
                 "auto_update",
                 "branch_picker",
-                "bedrock",
+                // Lite Code: "bedrock" is only built with language_models/extra-providers.
                 "branches",
                 "buffer_search",
                 "call_hierarchy",
@@ -6356,7 +6356,7 @@ mod tests {
                 "highlights_tree_view",
                 "icon_theme_selector",
                 "image_viewer",
-                "journal",
+                // Lite Code: the "journal" action is not registered.
                 "keymap_editor",
                 "keystroke_input",
                 "language_selector",
