@@ -6,6 +6,7 @@ use collections::HashMap;
 use credentials_provider::CredentialsProvider;
 use gpui::{App, Context, Entity};
 use language_model::{LanguageModelProviderId, LanguageModelRegistry};
+#[cfg(feature = "extra-providers")]
 use provider::deepseek::DeepSeekLanguageModelProvider;
 
 pub mod provider;
@@ -13,21 +14,30 @@ mod settings;
 
 use crate::provider::anthropic::AnthropicLanguageModelProvider;
 use crate::provider::anthropic_compatible::AnthropicCompatibleLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::bedrock::BedrockLanguageModelProvider;
 use crate::provider::cloud::CloudLanguageModelProvider;
 use crate::provider::copilot_chat::CopilotChatLanguageModelProvider;
 use crate::provider::google::GoogleLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::llama_cpp::LlamaCppLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::lmstudio::LmStudioLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 pub use crate::provider::mistral::MistralLanguageModelProvider;
 use crate::provider::ollama::OllamaLanguageModelProvider;
 use crate::provider::open_ai::OpenAiLanguageModelProvider;
 use crate::provider::open_ai_compatible::OpenAiCompatibleLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::open_router::OpenRouterLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::openai_subscribed::OpenAiSubscribedProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::opencode::OpenCodeLanguageModelProvider;
 use crate::provider::vercel_ai_gateway::VercelAiGatewayLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::x_ai::XAiLanguageModelProvider;
+#[cfg(feature = "extra-providers")]
 use crate::provider::x_ai_subscribed::XAiSubscribedProvider;
 pub use crate::settings::*;
 
@@ -212,6 +222,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(LmStudioLanguageModelProvider::new(
             client.http_client(),
@@ -220,6 +231,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(LlamaCppLanguageModelProvider::new(
             client.http_client(),
@@ -228,6 +240,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(DeepSeekLanguageModelProvider::new(
             client.http_client(),
@@ -244,6 +257,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         MistralLanguageModelProvider::global(
             client.http_client(),
@@ -252,6 +266,7 @@ fn register_language_model_providers(
         ),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(BedrockLanguageModelProvider::new(
             client.http_client(),
@@ -260,6 +275,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(OpenRouterLanguageModelProvider::new(
             client.http_client(),
@@ -276,6 +292,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(XAiLanguageModelProvider::new(
             client.http_client(),
@@ -284,6 +301,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(XAiSubscribedProvider::new(
             client.http_client(),
@@ -292,6 +310,7 @@ fn register_language_model_providers(
         )),
         cx,
     );
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(OpenCodeLanguageModelProvider::new(
             client.http_client(),
@@ -301,6 +320,7 @@ fn register_language_model_providers(
         cx,
     );
     registry.register_provider(Arc::new(CopilotChatLanguageModelProvider::new(cx)), cx);
+    #[cfg(feature = "extra-providers")]
     registry.register_provider(
         Arc::new(OpenAiSubscribedProvider::new(
             client.http_client(),

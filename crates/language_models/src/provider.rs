@@ -5,24 +5,35 @@ use http_client::http::{HeaderName, HeaderValue};
 pub mod anthropic;
 pub mod anthropic_compatible;
 pub mod api_compatible;
+#[cfg(feature = "extra-providers")]
 pub mod bedrock;
 pub mod cloud;
 pub mod copilot_chat;
+#[cfg(feature = "extra-providers")]
 pub mod deepseek;
 pub mod google;
+#[cfg(feature = "extra-providers")]
 pub mod llama_cpp;
+#[cfg(feature = "extra-providers")]
 pub mod lmstudio;
+#[cfg(feature = "extra-providers")]
 pub mod mistral;
+#[cfg(feature = "extra-providers")]
 mod model_catalog_cache;
 pub mod ollama;
 pub mod open_ai;
 pub mod open_ai_compatible;
+#[cfg(feature = "extra-providers")]
 pub mod open_router;
+#[cfg(feature = "extra-providers")]
 pub mod openai_subscribed;
+#[cfg(feature = "extra-providers")]
 pub mod opencode;
 
 pub mod vercel_ai_gateway;
+#[cfg(feature = "extra-providers")]
 pub mod x_ai;
+#[cfg(feature = "extra-providers")]
 pub mod x_ai_subscribed;
 
 const COMMON_RESERVED_HEADER_NAMES: &[&str] = &["Authorization", "Content-Type", "Accept"];
