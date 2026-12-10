@@ -536,8 +536,8 @@ fn render_import_settings_section(tab_index: &mut isize, cx: &mut App) -> impl I
         .child(h_flex().gap_1().child(vscode).child(cursor))
 }
 
-pub(crate) const FEATURED_AGENT_IDS: &[&str] =
-    &["claude-acp", "codex-acp", "github-copilot-cli", "cursor"];
+// Lite Code: Claude Agent is the only featured agent.
+pub(crate) const FEATURED_AGENT_IDS: &[&str] = &["claude-acp"];
 
 fn render_registry_agent_button(
     agent: &RegistryAgent,
@@ -598,6 +598,8 @@ fn render_registry_agent_button(
         })
 }
 
+// Lite Code: the Zed Agent (Zed account sign-in) button is not shown in onboarding.
+#[allow(dead_code)]
 fn render_zed_agent_button(user_store: &Entity<UserStore>, cx: &mut App) -> impl IntoElement {
     let client = Client::global(cx);
     let status = *client.status().borrow();
@@ -680,7 +682,8 @@ fn render_ai_section(user_store: &Entity<UserStore>, cx: &mut App) -> impl IntoE
         .get::<AllAgentServersSettings>(None)
         .clone();
 
-    let column_count = 1 + FEATURED_AGENT_IDS.len() as u16;
+    let _ = user_store;
+    let column_count = FEATURED_AGENT_IDS.len() as u16;
 
     let grid = FEATURED_AGENT_IDS.iter().fold(
         div()
@@ -688,8 +691,7 @@ fn render_ai_section(user_store: &Entity<UserStore>, cx: &mut App) -> impl IntoE
             .mt_1p5()
             .grid()
             .grid_cols(column_count)
-            .gap_2()
-            .child(render_zed_agent_button(user_store, cx)),
+            .gap_2(),
         |grid, agent_id| {
             let Some(agent) = registry_agents
                 .iter()
@@ -706,7 +708,7 @@ fn render_ai_section(user_store: &Entity<UserStore>, cx: &mut App) -> impl IntoE
         .gap_0p5()
         .child(Label::new("Agent Setup"))
         .child(
-            Label::new("Install your favorite agents and start your first thread.")
+            Label::new("Claude Agent is ready. Sign in with your Claude account to start.")
                 .color(Color::Muted),
         )
         .child(grid)

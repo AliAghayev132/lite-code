@@ -166,6 +166,10 @@ fn register_compatible_providers(
     }
 }
 
+/// Lite Code is Claude-only: when true, Anthropic is the only built-in
+/// language model provider. Set to false to restore Zed's full provider list.
+const CLAUDE_ONLY_PROVIDERS: bool = true;
+
 fn register_language_model_providers(
     registry: &mut LanguageModelRegistry,
     user_store: Entity<UserStore>,
@@ -174,17 +178,20 @@ fn register_language_model_providers(
     cx: &mut Context<LanguageModelRegistry>,
 ) {
     registry.register_provider(
-        Arc::new(CloudLanguageModelProvider::new(
-            user_store,
-            client.clone(),
+        Arc::new(AnthropicLanguageModelProvider::new(
+            client.http_client(),
+            credentials_provider.clone(),
             cx,
         )),
         cx,
     );
+    if CLAUDE_ONLY_PROVIDERS {
+        return;
+    }
     registry.register_provider(
-        Arc::new(AnthropicLanguageModelProvider::new(
-            client.http_client(),
-            credentials_provider.clone(),
+        Arc::new(CloudLanguageModelProvider::new(
+            user_store,
+            client.clone(),
             cx,
         )),
         cx,
