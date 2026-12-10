@@ -44,10 +44,10 @@ pub static RELEASE_CHANNEL: LazyLock<ReleaseChannel> =
 #[cfg(target_os = "windows")]
 pub fn app_identifier() -> &'static str {
     match *RELEASE_CHANNEL {
-        ReleaseChannel::Dev => "Zed-Editor-Dev",
-        ReleaseChannel::Nightly => "Zed-Editor-Nightly",
-        ReleaseChannel::Preview => "Zed-Editor-Preview",
-        ReleaseChannel::Stable => "Zed-Editor-Stable",
+        ReleaseChannel::Dev => "LiteCode-Editor-Dev",
+        ReleaseChannel::Nightly => "LiteCode-Editor-Nightly",
+        ReleaseChannel::Preview => "LiteCode-Editor-Preview",
+        ReleaseChannel::Stable => "LiteCode-Editor-Stable",
     }
 }
 
@@ -205,10 +205,10 @@ impl ReleaseChannel {
     /// Returns the display name for this [`ReleaseChannel`].
     pub fn display_name(&self) -> &'static str {
         match self {
-            ReleaseChannel::Dev => "Zed Dev",
-            ReleaseChannel::Nightly => "Zed Nightly",
-            ReleaseChannel::Preview => "Zed Preview",
-            ReleaseChannel::Stable => "Zed",
+            ReleaseChannel::Dev => "Lite Code Dev",
+            ReleaseChannel::Nightly => "Lite Code Nightly",
+            ReleaseChannel::Preview => "Lite Code Preview",
+            ReleaseChannel::Stable => "Lite Code",
         }
     }
 
@@ -227,10 +227,10 @@ impl ReleaseChannel {
         if cfg!(target_os = "windows") {
             // Must match the AppUserModelID on the Windows installer's shortcuts.
             match self {
-                ReleaseChannel::Dev => "ZedIndustries.Zed.Dev",
-                ReleaseChannel::Nightly => "ZedIndustries.Zed.Nightly",
-                ReleaseChannel::Preview => "ZedIndustries.Zed.Preview",
-                ReleaseChannel::Stable => "ZedIndustries.Zed",
+                ReleaseChannel::Dev => "LiteCode.LiteCode.Dev",
+                ReleaseChannel::Nightly => "LiteCode.LiteCode.Nightly",
+                ReleaseChannel::Preview => "LiteCode.LiteCode.Preview",
+                ReleaseChannel::Stable => "LiteCode.LiteCode",
             }
         } else {
             // Used as the Wayland application ID and X11 WM_CLASS.
