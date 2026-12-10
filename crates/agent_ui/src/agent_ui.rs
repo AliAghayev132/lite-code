@@ -541,7 +541,8 @@ impl Agent {
 
     pub fn label(&self) -> SharedString {
         match self {
-            Self::NativeAgent => "Zed Agent".into(),
+            // Lite Code: the native agent runs Claude through the Anthropic API.
+            Self::NativeAgent => "Claude (API)".into(),
             Self::Custom { id, .. } => id.0.clone(),
             #[cfg(any(test, feature = "test-support"))]
             Self::Stub => "Stub Agent".into(),

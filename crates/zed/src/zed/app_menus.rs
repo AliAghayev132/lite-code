@@ -1,4 +1,3 @@
-use collab_ui::collab_panel;
 use gpui::{App, Menu, MenuItem, OsAction};
 use project::DisableAiSettings;
 use release_channel::ReleaseChannel;
@@ -42,7 +41,6 @@ pub fn app_menus(cx: &mut App) -> Vec<Menu> {
         MenuItem::separator(),
         MenuItem::action("Project Panel", project_panel::ToggleFocus),
         MenuItem::action("Outline Panel", outline_panel::ToggleFocus),
-        MenuItem::action("Collab Panel", collab_panel::ToggleFocus),
         MenuItem::action("Terminal Panel", terminal_panel::Toggle),
         MenuItem::action("Debugger Panel", debug_panel::ToggleFocus),
     ];
@@ -222,6 +220,23 @@ pub fn app_menus(cx: &mut App) -> Vec<Menu> {
             name: "View".into(),
             disabled: false,
             items: view_items,
+        },
+        // Lite Code: a dedicated top-level menu so Claude is easy to find.
+        Menu {
+            name: "Claude".into(),
+            disabled: false,
+            items: vec![
+                MenuItem::action("Open Claude Panel", assistant::ToggleFocus),
+                MenuItem::action(
+                    "Use Claude Agent (Claude Code)",
+                    zed_actions::agent::SelectAgent {
+                        agent: "claude-acp".to_string(),
+                    },
+                ),
+                MenuItem::separator(),
+                MenuItem::action("Choose Claude Model...", zed_actions::agent::ToggleModelSelector),
+                MenuItem::action("Claude API Key and Settings...", zed_actions::agent::OpenSettings),
+            ],
         },
         Menu {
             name: "Go".into(),
