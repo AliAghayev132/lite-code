@@ -749,7 +749,8 @@ fn main() {
         });
         vim::init(cx);
         terminal_view::init(cx);
-        journal::init(app_state.clone(), cx);
+        // Lite Code: journal (daily notes) is not part of the coding-focused editor.
+        // journal::init(app_state.clone(), cx);
         encoding_selector::init(cx);
         language_selector::init(cx);
         line_ending_selector::init(cx);
@@ -775,6 +776,7 @@ fn main() {
         json_schema_store::init(cx);
         miniprofiler_ui::init(*STARTUP_TIME.get().unwrap(), cx);
         which_key::init(cx);
+        hide_unused_commands(cx);
         #[cfg(target_os = "windows")]
         etw_tracing::init(cx);
 
@@ -1835,6 +1837,36 @@ fn handle_open_request(request: OpenRequest, app_state: Arc<AppState>, cx: &mut 
         })
         .detach();
     }
+}
+
+/// Lite Code: hide commands that only make sense for Zed itself (Zed's
+/// developer tools, feedback to Zed, Zed's update server, collaboration and
+/// Copilot) from the command palette.
+fn hide_unused_commands(cx: &mut App) {
+    use std::any::TypeId;
+
+    command_palette_hooks::CommandPaletteFilter::update_global(cx, |filter, _| {
+        for namespace in [
+            "dev",
+            "auto_update",
+            "feedback",
+            "collab",
+            "channel_modal",
+            "copilot",
+            "copilot_edit_predictions",
+            "journal",
+        ] {
+            filter.hide_namespace(namespace);
+        }
+        filter.hide_action_types(&[
+            TypeId::of::<zed_actions::OpenPerformanceProfiler>(),
+            TypeId::of::<zed_actions::OpenTelemetryLog>(),
+            TypeId::of::<zed_actions::OpenStatusPage>(),
+            TypeId::of::<zed_actions::GetMerch>(),
+            TypeId::of::<zed_actions::ShowUpdateNotification>(),
+            TypeId::of::<workspace::OpenComponentPreview>(),
+        ]);
+    });
 }
 
 async fn authenticate(client: Arc<Client>, cx: &AsyncApp) -> Result<()> {

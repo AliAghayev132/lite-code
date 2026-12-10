@@ -3699,8 +3699,7 @@ fn languages_and_tools_page(cx: &App) -> SettingsPage {
                     render: |this, scroll_handle, window, cx| {
                         let items: Box<[SettingsPageItem]> = concat_sections!(
                             language_settings_data(),
-                            non_editor_language_settings_data(),
-                            edit_prediction_language_settings_section()
+                            non_editor_language_settings_data()
                         );
                         this.render_sub_page_items(
                             items.iter().enumerate(),
@@ -9763,6 +9762,7 @@ fn ai_page(cx: &App) -> SettingsPage {
         items.into_boxed_slice()
     }
 
+    #[allow(dead_code)]
     fn edit_prediction_display_sub_section() -> [SettingsPageItem; 1] {
         [SettingsPageItem::SettingItem(SettingItem {
             title: "Display Mode",
@@ -9799,8 +9799,7 @@ fn ai_page(cx: &App) -> SettingsPage {
             @vec,
             general_section(),
             agent_configuration_section(cx),
-            edit_prediction_language_settings_section(),
-            edit_prediction_display_sub_section(),
+            // Lite Code: edit predictions (Copilot, Codestral, Ollama, Zeta) are not offered.
         )
         .into(),
     }
@@ -11729,6 +11728,8 @@ fn non_editor_language_settings_data() -> Box<[SettingsPageItem]> {
     )
 }
 
+// Lite Code: not shown in the settings UI (edit predictions are not offered).
+#[allow(dead_code)]
 fn edit_prediction_language_settings_section() -> [SettingsPageItem; 5] {
     [
         SettingsPageItem::SectionHeader("Edit Predictions"),
